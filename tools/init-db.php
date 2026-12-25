@@ -1,0 +1,84 @@
+<?php // Course Term Project version 16122026
+declare(strict_types=1);
+
+// CLI-only database bootstrap for hosted deployments (creates tables & default categories once).
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
+require dirname(__DIR__) . '/config/database.php';
+
+$pdo = null;
+for ($attempt = 1; $attempt <= 10; $attempt++) {
+    try {
+        $pdo = db();
+        break;
+    } catch (Throwable $error) {
+        fwrite(STDERR, "Waiting for database (attempt $attempt/10): " . $error->getMessage() . "\n");
+        sleep(2);
+    }
+}
+if ($pdo === null) {
+    fwrite(STDERR, "Database not reachable during startup; skipping schema init.\n");
+    exit(0);
+}
+
+$pdo->exec("
+CREATE TABLE IF NOT EXISTS Users (
+    user_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(254) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    contact_number VARCHAR(25) NOT NULL,
+    role ENUM('Donor', 'Administrator') NOT NULL DEFAULT 'Donor',
+    account_status ENUM('Active', 'Suspended') NOT NULL DEFAULT 'Active',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB");
+
+$pdo->exec("
+CREATE TABLE IF NOT EXISTS Categories (
+    category_id SMALLINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    category_name VARCHAR(60) NOT NULL UNIQUE
+) ENGINE=InnoDB");
+
+$pdo->exec("
+CREATE TABLE IF NOT EXISTS Donations (
+    donation_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    donor_id INT UNSIGNED NOT NULL,
+    category_id SMALLINT UNSIGNED NOT NULL,
+    food_name VARCHAR(100) NOT NULL,
+    description VARCHAR(1000) NOT NULL,
+    pickup_location VARCHAR(180) NOT NULL,
+    deadline DATETIME NOT NULL,
+    quantity INT UNSIGNED NOT NULL,
+    image_name VARCHAR(80) DEFAULT NULL,
+    collected_at DATETIME DEFAULT NULL,
+    cancelled_at DATETIME DEFAULT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_donation_category_deadline (category_id, deadline),
+    CONSTRAINT fk_simple_donation_donor FOREIGN KEY (donor_id) REFERENCES Users (user_id),
+    CONSTRAINT fk_simple_donation_category FOREIGN KEY (category_id) REFERENCES Categories (category_id),
+    CONSTRAINT chk_simple_quantity CHECK (quantity > 0),
+    CONSTRAINT chk_simple_deadline CHECK (deadline > created_at),
+    CONSTRAINT chk_simple_donation_state CHECK (collected_at IS NULL OR cancelled_at IS NULL)
+) ENGINE=InnoDB");
+
+$pdo->exec("
+CREATE OR REPLACE SQL SECURITY INVOKER VIEW Donation_Statuses AS
+SELECT d.*,
+       CASE
+           WHEN d.cancelled_at IS NOT NULL THEN 'Cancelled'
+           WHEN d.collected_at IS NOT NULL THEN 'Collected'
+           WHEN d.deadline <= UTC_TIMESTAMP() THEN 'Expired'
+           ELSE 'Available'
+       END AS status
+FROM Donations AS d");
+
+$categories = ['Bakery', 'Fresh Produce', 'Prepared Meals', 'Pantry Staples', 'Dairy & Eggs', 'Beverages', 'Other Food'];
+$insert = $pdo->prepare('INSERT IGNORE INTO Categories (category_name) VALUES (?)');
+foreach ($categories as $name) {
+    $insert->execute([$name]);
+}
+
+fwrite(STDOUT, "Database schema and categories verified.\n");

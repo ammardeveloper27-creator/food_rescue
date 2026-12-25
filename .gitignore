@@ -1,0 +1,5 @@
+/config/local.php
+/storage/*.log
+/storage/sessions/
+/uploads/*
+!/uploads/.htaccess

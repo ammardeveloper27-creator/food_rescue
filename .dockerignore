@@ -1,0 +1,9 @@
+config/local.php
+storage/homepage.log
+storage/sessions/*
+uploads/*.jpg
+uploads/*.png
+uploads/*.webp
+.git
+.idea
+*.log

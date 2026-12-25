@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Share surplus food with people and organizations in your community.">
+    <meta name="theme-color" content="#f8f7ef">
+    <title>FoodRescue Simple</title>
+    <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+    <link rel="stylesheet" href="assets/site.css?v=4">
+    <script src="assets/core.js?v=2" defer></script>
+    <script src="assets/site.js?v=6" defer></script>
+</head>
+<body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+        <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+        <symbol id="icon-exit" viewBox="0 0 24 24"><path d="M10 17v3H4V4h6v3m4 1 4 4-4 4m-6-4h12"/></symbol>
+        <symbol id="icon-box" viewBox="0 0 24 24"><path d="M4 7 12 3l8 4v10l-8 4-8-4V7Zm0 0 8 4 8-4m-8 4v10"/></symbol>
+        <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-3m4 3V9m4 7V6"/></symbol>
+    </svg>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <!-- Top navigation bar (hidden in workspace mode) -->
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="37" height="37"><span>Food<span class="brand-accent">Rescue.</span></span></a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#home" data-nav="home" aria-current="page">Home</a>
+                <a href="#food" data-nav="food">Find food</a>
+                <a href="#how-it-works" data-nav="how-it-works">How it works</a>
+            </nav>
+            <div class="actions header-actions">
+                <a id="account-link" class="plain-link" href="login.html">Donor log in</a>
+                <a id="register-link" class="button small" href="register.html">Become a donor <span aria-hidden="true">↗</span></a>
+                <a id="workspace-link" class="button small" href="#workspace" hidden>My workspace <span aria-hidden="true">→</span></a>
+                <button id="public-sign-out" class="sign-out-button small" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#icon-exit"/></svg>Sign out</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <noscript><p class="wrap">Enable JavaScript to browse listings or use an account.</p></noscript>
+        <p id="message" class="message site-message" role="status" hidden></p>
+
+        <!-- 1. Public homepage -->
+        <div id="home" data-screen="home">
+            <section class="home-hero" aria-labelledby="hero-title">
+                <div class="wrap hero-layout">
+                    <div class="hero-content">
+                        <span class="hero-kicker"><span></span>The community food network</span>
+                        <h1 id="hero-title" tabindex="-1">Rescue food.<br><em>Share hope.<svg viewBox="0 0 370 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17C104 1 229 1 364 12M17 21c79-11 164-15 247-11" /></svg></em></h1>
+                        <p>Good food shouldn’t go to waste. Donors list surplus food with their pickup address and phone number so anyone in the community can contact them directly.</p>
+                        <div class="actions hero-actions">
+                            <a class="button" id="donate-link" href="register.html">Donate food <span aria-hidden="true">→</span></a>
+                            <a class="button find-button" href="#food"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>Find food</a>
+                        </div>
+                        <p class="hero-note">No account needed to find food.</p>
+                    </div>
+                    <figure class="hero-media">
+                        <img src="assets/food-donation.jpg" width="1312" height="1199" alt="A donation box filled with fresh produce beside packed meals and a food rescue van" fetchpriority="high">
+                        <figcaption><span class="caption-icon"><img src="assets/mark.svg" alt="" width="27" height="27"></span><span><strong>Good food, given a second chance.</strong><small>Less waste. More meals shared.</small></span></figcaption>
+                        <span class="photo-sticker" aria-hidden="true">✦</span>
+                    </figure>
+                </div>
+            </section>
+            <section class="impact-strip" aria-label="Our approach">
+                <div class="wrap impact-layout">
+                    <div><span class="eyebrow">Local food rescue</span><h2>Every meal shared counts.</h2></div>
+                    <div><span class="impact-number" aria-hidden="true">01</span><strong>Share surplus</strong></div>
+                    <div><span class="impact-number" aria-hidden="true">02</span><strong>Call the donor</strong></div>
+                    <div><span class="impact-number" aria-hidden="true">03</span><strong>Pick up food</strong></div>
+                </div>
+            </section>
+            <section class="section" id="how-it-works" aria-labelledby="steps-title">
+                <div class="wrap">
+                    <div class="section-heading centered">
+                        <span class="eyebrow">How it works</span>
+                        <h2 id="steps-title" tabindex="-1">From surplus to <em>shared.</em></h2>
+                        <p>Three simple steps to get good food to the people who can use it.</p>
+                    </div>
+                    <div class="steps-grid">
+                        <article class="step-card"><span class="step-number">01</span><h3>List surplus food</h3><p>Donors sign in and post what’s available, how many units there are, the pickup address, and deadline.</p></article>
+                        <article class="step-card"><span class="step-number">02</span><h3>Find and contact</h3><p>Anyone can browse available food without an account and call the donor’s phone number directly.</p></article>
+                        <article class="step-card"><span class="step-number">03</span><h3>Collect the food</h3><p>Pick up the food at the listed address, and the donor marks the listing as collected.</p></article>
+                    </div>
+                </div>
+            </section>
+            <section class="section purpose-section" aria-labelledby="purpose-title">
+                <div class="wrap purpose-layout">
+                    <img src="assets/fresh-meal.jpg" loading="lazy" width="1000" height="667" alt="A meal prepared with fresh vegetables and greens">
+                    <div class="section-heading">
+                        <span class="eyebrow">Why food rescue matters</span>
+                        <h2 id="purpose-title">Too good to <em>throw away.</em></h2>
+                        <p>Surplus at closing time can become tomorrow’s community meal. Sharing what’s already available stretches local resources and keeps good food out of the waste stream.</p>
+                        <div class="audio-panel">
+                            <span class="eyebrow">Listen · 10 seconds</span>
+                            <audio controls preload="none" aria-label="Listen to how FoodRescue works"><source src="assets/intro.wav" type="audio/wav"><a href="assets/intro.wav">Download the audio introduction</a></audio>
+                            <details><summary>Read the audio transcript</summary><p>Food Rescue helps good food reach people who can use it. Donors list surplus food with their pickup address and phone number so neighbors can contact them directly.</p></details>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section wrap">
+                <div class="join-banner"><div class="section-heading"><span class="eyebrow">Food available near you</span><h2>Find your next pickup.</h2><p>Browse food that’s still within its pickup window — no account required.</p></div><a class="button" href="#food">Browse donations <span aria-hidden="true">→</span></a></div>
+            </section>
+        </div>
+
+        <!-- 2. Public food search page (no account required) -->
+        <div id="food" data-screen="food" hidden>
+            <section class="page-banner">
+                <div class="wrap"><span class="eyebrow">Local food, ready to share</span><h1 id="food-title" tabindex="-1">Available donations</h1><p>Browse surplus food and contact the donor directly using the phone number and pickup address on each listing.</p></div>
+            </section>
+            <section class="wrap browse-section" aria-labelledby="results-title">
+                <form id="food-filter" method="get" class="panel filter-panel">
+                    <div class="panel-heading"><span class="section-icon" aria-hidden="true">⌕</span><div><h2>Find food</h2><p>Filter by food name, category, pickup address or quantity.</p></div></div>
+                    <div class="fields food-fields">
+                        <label>Food name <input type="search" name="q" maxlength="100" placeholder="e.g. bread"></label>
+                        <label>Category <select name="category_id" data-category><option value="">All categories</option></select></label>
+                        <label>Pickup area <input type="search" name="location" maxlength="100" placeholder="e.g. town centre"></label>
+                        <label>Pickup by <input type="date" name="before"></label>
+                        <label>Minimum units <input type="number" name="minimum" min="1" max="100000" step="1"></label>
+                    </div>
+                    <div class="actions filter-actions"><button class="secondary small" type="reset">Clear filters</button><button type="submit" class="small">Search</button></div>
+                </form>
+                <div class="results-heading"><h2 id="results-title">Search results</h2><p id="food-count" role="status">Loading listings…</p></div>
+                <div id="food-list" class="food-list"></div>
+                <div id="food-pages" class="actions pagination"></div>
+            </section>
+        </div>
+
+        <!-- 3. Signed-in donor / admin workspace -->
+        <section id="workspace" class="workspace" data-screen="workspace" aria-labelledby="role-title" hidden>
+            <header class="workspace-top">
+                <p><span class="account-icon" aria-hidden="true">●</span><span class="workspace-account"><small>Signed in as</small><strong id="role-note"></strong></span></p>
+                <div class="actions workspace-actions">
+                    <a class="button find-button small" href="#food"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>Find food</a>
+                    <button id="sign-out" type="button" class="sign-out-button small"><svg class="icon" aria-hidden="true"><use href="#icon-exit"/></svg>Sign out</button>
+                </div>
+            </header>
+            <aside class="sidebar">
+                <a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="33" height="33"><span>Food<span class="brand-accent">Rescue.</span></span></a>
+                <span class="eyebrow sidebar-label">Workspace</span>
+                <nav class="portal-nav" aria-label="Workspace navigation">
+                    <a href="#workspace" data-nav="workspace">Overview</a>
+                    <a href="#add-donation" data-nav="add-donation" data-role="Donor">Add donation</a>
+                    <a href="#donations" data-nav="donations" data-role="Donor Administrator">Donations</a>
+                    <a href="#people" data-nav="people" data-role="Administrator">Users</a>
+                    <a href="#reports" data-nav="reports" data-role="Administrator">Reports</a>
+                    <a href="#profile" data-nav="profile" data-role="Donor">Profile</a>
+                </nav>
+                <nav class="portal-nav sidebar-end" aria-label="Public pages">
+                    <a href="#home">Back to website <span aria-hidden="true">↗</span></a>
+                </nav>
+            </aside>
+            <div class="workspace-main">
+                <div class="workspace-content">
+                    <div class="workspace-heading"><span class="eyebrow">FoodRescue workspace</span><h1 id="role-title" tabindex="-1">Dashboard</h1><p id="workspace-intro"></p></div>
+                    <section class="dashboard-section overview" data-panel="workspace">
+                        <section class="overview-summary" aria-labelledby="snapshot-title">
+                            <div><span class="eyebrow">Live snapshot</span><h2 id="snapshot-title">At a glance</h2></div>
+                            <dl class="stats" id="stats" aria-label="Workspace totals"></dl>
+                        </section>
+                        <section aria-labelledby="quick-title">
+                            <h2 id="quick-title" class="overview-heading">Quick actions</h2>
+                            <div class="quick-links">
+                                <a class="quick-card" href="#add-donation" data-role="Donor"><span class="quick-icon"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></span><div><strong>Publish a donation</strong><p>List surplus food with pickup address and deadline.</p></div><span class="quick-arrow" aria-hidden="true">→</span></a>
+                                <a class="quick-card" href="#donations" data-role="Donor Administrator"><span class="quick-icon"><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg></span><div><strong>View donations</strong><p>Check active, collected, or expired listings.</p></div><span class="quick-arrow" aria-hidden="true">→</span></a>
+                                <a class="quick-card" href="#reports" data-role="Administrator"><span class="quick-icon"><svg class="icon" aria-hidden="true"><use href="#icon-chart"/></svg></span><div><strong>View reports</strong><p>See daily or monthly community activity.</p></div><span class="quick-arrow" aria-hidden="true">→</span></a>
+                            </div>
+                        </section>
+                        <div class="overview-activity">
+                            <section class="panel activity-panel" aria-labelledby="recent-donations-title">
+                                <div class="panel-heading"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg></span><div><h2 id="recent-donations-title">Recent donations</h2><p id="recent-donations-note"></p></div></div>
+                                <div id="recent-donations" class="activity-content"><p>Loading donations…</p></div>
+                                <div class="activity-footer">
+                                    <dl id="donation-statuses" class="status-list" aria-label="Donation status totals"></dl>
+                                    <a class="button secondary small" href="#donations">View donations <span aria-hidden="true">→</span></a>
+                                </div>
+                            </section>
+                        </div>
+                    </section>
+                    <!-- Add / edit donation form (donor only) -->
+                    <section class="panel dashboard-section" data-panel="add-donation" data-role="Donor" hidden>
+                        <div class="panel-heading"><div><h2 id="donation-heading">Add donation</h2><p>Your profile phone number and this pickup address will be shown publicly so people can contact you.</p></div></div>
+                        <form id="donation-form" class="fields panel-body" data-action="save_donation" action="api.php" method="post" enctype="multipart/form-data">
+                            <input type="hidden" name="donation_id">
+                            <label>Food name <input name="food_name" minlength="2" maxlength="100" required></label>
+                            <label>Category <select name="category_id" data-category required><option value="">Choose a category</option></select></label>
+                            <label>Quantity (units) <input name="quantity" type="number" min="1" max="100000" step="1" required></label>
+                            <label>Pickup address <input name="pickup_location" minlength="2" maxlength="180" placeholder="Street address and landmark" required></label>
+                            <label>Pickup deadline <input name="deadline" type="datetime-local" required><small id="time-zone">Community time</small></label>
+                            <label>Photo (optional) <input name="photo" type="file" accept=".jpg,.jpeg,.png,.webp"><small>JPG, PNG, or WebP up to 3 MB.</small></label>
+                            <label class="wide">Description <textarea name="description" maxlength="1000" rows="3" required placeholder="Mention the portion size and known allergens."></textarea></label>
+                            <div class="actions wide"><button type="submit">Save donation</button><button type="button" class="secondary" id="reset-donation">Clear</button></div>
+                            <p class="form-note wide" role="status" hidden></p>
+                        </form>
+                    </section>
+                    <!-- Donations table (donor sees own, admin sees all) -->
+                    <section class="panel dashboard-section" data-panel="donations" data-role="Donor Administrator" hidden>
+                        <div class="panel-heading"><div><h2>Donation listings</h2><p>Manage listings and mark them collected once picked up.</p></div><a class="button small" href="#add-donation" data-role="Donor">Add donation</a></div>
+                        <div id="donation-rows"></div><div id="donation-pages" class="actions pagination"></div>
+                    </section>
+                    <!-- Admin-only panels: users and reports -->
+                    <section class="panel dashboard-section" data-panel="people" data-role="Administrator" hidden>
+                        <div class="panel-heading"><div><h2>Donor &amp; admin accounts</h2><p>Review account contact numbers, roles, and access.</p></div></div>
+                        <div id="user-rows"></div><div id="user-pages" class="actions pagination"></div>
+                    </section>
+                    <section class="panel dashboard-section" data-panel="reports" data-role="Administrator" hidden>
+                        <div class="panel-heading"><div><h2>Activity report</h2><p>View donation and collected pickup totals.</p></div></div>
+                        <div class="panel-body">
+                            <form id="report-filter" class="fields report-fields" method="get">
+                                <label>Period <select name="period"><option value="daily">Daily</option><option value="monthly">Monthly</option></select></label>
+                                <label>Date <input type="date" name="date"></label>
+                                <button type="submit">View report</button>
+                            </form>
+                            <p id="report-result" class="message" role="status">Choose a period to view activity.</p>
+                        </div>
+                    </section>
+                    <!-- Donor profile form -->
+                    <section class="panel dashboard-section" data-panel="profile" data-role="Donor" hidden>
+                        <div class="panel-heading"><div><h2>Your contact details</h2><p>Your phone number is displayed on your food listings so people can reach you for pickup.</p></div></div>
+                        <form id="profile-form" class="fields panel-body" data-action="save_profile" action="api.php" method="post">
+                            <label>Full name <input name="full_name" minlength="2" maxlength="100" autocomplete="name" required></label>
+                            <label>Email address <input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+                            <label>Contact number <input name="contact_number" type="tel" autocomplete="tel" maxlength="25" required></label>
+                            <div class="wide"><button type="submit">Save profile</button></div><p class="form-note wide" role="status" hidden></p>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer"><div class="wrap footer-inner"><div><a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="32" height="32"><span>Food<span class="brand-accent">Rescue.</span></span></a><p>Share surplus. Support your community.</p></div><nav aria-label="Footer navigation"><a href="#food">Available donations</a><a href="#how-it-works">How it works</a></nav><small>FoodRescue Simple · Course Term Project</small></div></footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>Become a donor · FoodRescue</title>
+    <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+    <link rel="stylesheet" href="assets/site.css?v=4">
+    <script src="assets/core.js?v=2" defer></script>
+    <script src="assets/account.js?v=6" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="37" height="37"><span>Food<span class="brand-accent">Rescue.</span></span></a>
+            <nav class="nav-links" aria-label="Main navigation"><a href="./">Home</a><a href="./#food">Available donations</a><a href="./#how-it-works">How it works</a></nav>
+            <div class="actions header-actions"><a class="plain-link" href="login.html">Donor log in</a><a class="button small" href="register.html" aria-current="page">Become a donor</a></div>
+        </div>
+    </header>
+    <main class="auth-main">
+        <div class="wrap auth-layout">
+            <aside class="auth-story" aria-label="The FoodRescue community">
+                <img src="assets/market-produce.jpg" alt="">
+                <div><span class="eyebrow">The community food network</span><p>Good food is<br>better shared.</p><span>Rescue food. Share hope. Reduce waste.</span></div>
+            </aside>
+            <section class="auth-panel" aria-labelledby="account-title">
+                <span class="eyebrow">Join as a donor</span>
+                <h1 id="account-title">Become a donor</h1>
+                <p class="auth-lede">Create a donor account to list surplus food. Anyone looking for food can browse listings and call you directly without signing up.</p>
+                <noscript><p class="message error">Enable JavaScript to register.</p></noscript>
+                <p id="message" class="message" role="status" hidden></p>
+                <form id="account-form" class="form-stack" data-action="register" method="post" action="api.php?action=register">
+                    <label>Full name or organization <input name="full_name" autocomplete="name" minlength="2" maxlength="100" placeholder="Your name or bakery" required></label>
+                    <label>Email address <input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+                    <label>Contact phone number <input type="tel" name="contact_number" autocomplete="tel" maxlength="25" placeholder="e.g. 0300-1234567" required><small>Shown on your food listings so people can call to arrange pickup.</small></label>
+                    <div class="form-grid">
+                        <div class="password-field"><label for="password">Password <input id="password" type="password" name="password" autocomplete="new-password" minlength="12" maxlength="72" required><small>At least 12 characters.</small></label><button type="button" class="password-toggle" aria-controls="password" aria-pressed="false">Show</button></div>
+                        <label>Repeat password <input type="password" name="confirm_password" autocomplete="new-password" minlength="12" maxlength="72" required></label>
+                    </div>
+                    <button type="submit" disabled>Create donor account <span aria-hidden="true">→</span></button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer"><div class="wrap footer-inner"><p>FoodRescue Simple · Course Term Project</p><a href="./">Back to website <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>
