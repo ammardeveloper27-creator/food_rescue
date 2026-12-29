@@ -1,30 +1,30 @@
 # FoodRescue Simple
 
-Independent coursework version of FoodRescue. It does not use the original FoodRescue folder, database, login configuration, or uploaded records.
+FoodRescue Simple is a coursework project built with Core PHP, PDO, HTML5, external CSS, and vanilla JavaScript.
 
-**Database:** `food_rescue_simple_db`  
-**Project folder:** `C:\xampp\htdocs\FoodRescueSimple`  
-**Local site:** [http://127.0.0.1:8922/FoodRescueSimple/](http://127.0.0.1:8922/FoodRescueSimple/)
+Donors sign in to publish surplus food with a quantity, pickup address, and deadline. Anyone can use **Find food** without an account and call the donor to arrange a pickup. After pickup, the donor marks the listing **Collected**, removing it from public search and keeping it in the administrator's activity reports.
 
-The simplified design keeps donor, recipient, and admin dashboards. It removes notifications and a separate collection history page. Completed pickups stay visible on the original request with both confirmation timestamps.
+Donors manage their own listings and contact details. Administrators review listings across all donors, suspend or restore donor accounts, and run daily or monthly activity reports.
 
-Each workspace overview shows live totals, role-specific shortcuts, and recent activity. Donors see their own listings and incoming requests; recipients see food they can request and their own request updates; administrators see activity across the site.
+## Set up and demonstrate
+
+- [Local setup](docs/local-setup.md) — run the `food_rescue` clone with XAMPP, create the first administrator, or configure the hosted container.
+- [Demo guide](docs/demo-guide.md) — a short presentation walkthrough and a map from coursework requirements to source files.
+- [Browser walkthrough](docs/browser-testing.md) — manual checks for the current workflow.
+
+Use a fresh, separate database instance for this clone. The local schema is named `food_rescue_simple_db`; the earlier FoodRescueSimple project uses the same name with an incompatible layout. Never import this schema into the earlier instance.
 
 ## Project layout
 
-- `database/food_rescue_simple_db.sql` — first-install schema and categories.
-- `database/schema-check.sql` — transactional SQL test fixtures for an isolated database only.
-- `config/local.example.php` — example settings for the new database. No real credentials are included.
-- `docs/database-design.md` — what each table does and how the workflow is kept short.
-- `views/home.html` — the public homepage, food browser, and role workspace, shown as separate views.
-- `login.html` and `register.html` — separate sign-in and registration pages.
-- `assets/site.css`, `assets/core.js`, `assets/site.js`, and `assets/account.js` — the shared stylesheet and vanilla JavaScript.
-- `index.php` — logs the homepage visit, then sends the static HTML file.
-- `api.php` and `includes/` — PHP JSON responses, validation, login, and donation workflow.
-- `docs/frontend.md` and `docs/backend.md` — interface notes and backend test results.
-- `docs/browser-testing.md` — the browser walkthrough and observed results.
-- `docs/local-setup.md` — start, stop, and create the initial administrator.
-- `docs/demo-guide.md` — the professor walkthrough and course concepts in the source.
-- `storage/` and `uploads/` — private spaces for the page log, sessions, and photos.
+| Path | Purpose |
+| --- | --- |
+| `database/food_rescue_simple_db.sql` | Fresh local schema and seven food categories. |
+| `database/schema-check.sql` | Transactional test fixtures for a private test database. |
+| `tools/init-db.php` | Hosted bootstrap for an existing, empty database. |
+| `tools/setup-admin.php` | CLI tool to create the first administrator. |
+| `config/local.example.php` | Template for local connection settings. |
+| `index.php`, `views/home.html` | Homepage visit logging and the static homepage, browser, and workspace. |
+| `login.html`, `register.html`, `assets/` | Account pages, CSS, JavaScript, and media. |
+| `api.php`, `includes/`, `photo.php` | JSON API, sessions, donation rules, queries, and photo delivery. |
 
-Use the [local setup guide](docs/local-setup.md) after a reboot and the [demo guide](docs/demo-guide.md) to rehearse. The permanent database starts with the seven food categories and no accounts or donations. No test records were copied into it.
+See the [database design](docs/database-design.md), [frontend guide](docs/frontend.md), and [backend guide](docs/backend.md) for implementation details.

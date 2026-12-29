@@ -16,12 +16,14 @@ for ($attempt = 1; $attempt <= 10; $attempt++) {
         break;
     } catch (Throwable $error) {
         fwrite(STDERR, "Waiting for database (attempt $attempt/10): " . $error->getMessage() . "\n");
-        sleep(2);
+        if ($attempt < 10) {
+            sleep(2);
+        }
     }
 }
 if ($pdo === null) {
-    fwrite(STDERR, "Database not reachable during startup; skipping schema init.\n");
-    exit(0);
+    fwrite(STDERR, "Database not reachable during startup; schema initialization failed.\n");
+    exit(1);
 }
 
 $pdo->exec("
@@ -63,6 +65,17 @@ CREATE TABLE IF NOT EXISTS Donations (
     CONSTRAINT chk_simple_deadline CHECK (deadline > created_at),
     CONSTRAINT chk_simple_donation_state CHECK (collected_at IS NULL OR cancelled_at IS NULL)
 ) ENGINE=InnoDB");
+
+// CREATE TABLE IF NOT EXISTS cannot upgrade the previous donation schema.
+try {
+    $pdo->query('SELECT quantity, collected_at, cancelled_at FROM Donations LIMIT 0');
+} catch (PDOException $error) {
+    if ($error->getCode() !== '42S22') {
+        throw $error;
+    }
+    fwrite(STDERR, "Incompatible donation schema. Configure a fresh database for this version.\n");
+    exit(1);
+}
 
 $pdo->exec("
 CREATE OR REPLACE SQL SECURITY INVOKER VIEW Donation_Statuses AS

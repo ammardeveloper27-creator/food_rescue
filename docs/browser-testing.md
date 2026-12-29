@@ -1,30 +1,19 @@
-# Phase 5: Browser integration
+# Browser walkthrough
 
-The connected app was tested in Chromium against a temporary copy of `food_rescue_simple_db`, not the original FoodRescue database. The browser used the regular forms and buttons.
+Use the `food_rescue` clone with a private test database. Create an administrator using the [local setup guide](local-setup.md#create-the-first-administrator). Use two browser profiles or a private window to compare donor, administrator, and public views.
 
-| Check | Observed result |
+| Check | Expected result |
 | --- | --- |
-| Donor registration and sign-in | A new test donor registered and opened the donor dashboard. Signing out allowed switching to the recipient and administrator accounts. |
-| Create and edit | The donor published a 10-unit listing with a JPEG. The image loaded on the public card. An edit changed the quantity to 12 without creating another listing. |
-| Asynchronous search | The recipient filtered by food name and category, getting one result without a page reload. |
-| Request and approval | A request for 4 units left all 12 available while pending. Approval changed the counts to 8 available, 4 allocated, and 0 collected. |
-| Pickup confirmations | Donor confirmation recorded a timestamp and left the request at `Awaiting Receipt`. Recipient confirmation added the second timestamp, marked the request `Completed`, and moved all 4 units from allocated to collected. The other 8 units remained available. |
-| Delete rules | A separate listing with no request history could be deleted after confirming the prompt. The listing with a completed request did not offer Delete. |
-| Admin review | The administrator saw the donor's name, `Partially Collected` on the donation, and `Completed` on the request. Both daily and monthly reports returned database totals. |
-| Homepage media and layout | The supplied hero image loaded, the 10.2-second audio played, and the checked dashboard viewport had no horizontal page overflow. The final browser check showed no console errors. |
+| Homepage and audio | The hero image loads. The player describes browsing without an account, calling the donor, and the donor marking pickup complete. The transcript matches the narration. |
+| Register and sign in | An invalid phone number is rejected. Valid registration leads to the separate login page; sign-in opens the donor overview. |
+| Publish and edit | Add a listing with a future deadline and a valid JPG, PNG, or WebP. It appears in the workspace and public browser. Editing its quantity updates the same listing. |
+| Browse without signing in | A visitor can filter results without a page reload. The card displays the donor's name, a `tel:` link, the pickup address, the quantity, and the deadline. |
+| Donor ownership | Register a second donor and sign in. Their workspace shows only their own listings. |
+| Mark collected | The original donor confirms **Mark collected** after pickup. The listing leaves public search, appears as `Collected` on the dashboard, and no longer offers **Delete**. |
+| Cancel and delete | Cancel a separate active listing; it leaves public search and appears as `Cancelled` in the workspace. Delete an uncollected listing to remove it from both views. |
+| Admin reports | Sign in through the same login page. Check the site-wide overview and donations. Run daily and monthly reports for the collection date and verify that the collected listing is still counted. |
+| Admin account controls | Suspending a donor removes their active listings from public search and blocks access to their workspace. Restoring the donor makes their still-active listings visible again. |
+| Mobile layout | At a narrow viewport, check the homepage, forms, public search, and workspace. Tables can scroll inside their panels and **Sign out** remains accessible. |
+| Homepage log | Reload the homepage and inspect the new line in `storage/homepage.log` on disk. Opening the log URL in the browser should return `403`. |
 
-Integration changes: the admin donation table now shows the donor's name; action buttons are disabled while saving; and an older search response cannot replace a newer one.
-
-The browser test data was not copied into the project. See [Phase 4](backend.md) for the separate tests of server-side ownership, expiration, concurrent approvals, and homepage log access.
-
-## Presentation revision
-
-The original FoodRescue colors, type, and imagery were restored in the simplified app. Log in and Register are distinct pages, and the homepage, donation browser, and dashboard each show only their own content. Dashboard navigation separates forms, donations, requests, and reports. Pickup details expand inside each request.
-
-On an isolated copy, registration led to the separate login page, the donor published a listing, and the recipient searched for it and requested three units in a dialog. The donor approved and confirmed handover; the recipient confirmed receipt, and the request showed two timestamps. The administrator opened the report from the workspace. The homepage, food browser, workspace, login, and registration had no horizontal page overflow at 390 CSS pixels.
-
-## Dashboard overview revision
-
-- The administrator overview showed real recent donations and requests, including an expired donation, an approved request, and a cancelled request in its status totals.
-- The donor overview did not show another donor's donation. The recipient got currently available listings and their own request history. Requesting food from a recent listing updated the overview count and displayed the new pending request without leaving the overview.
-- Find food and Sign out were visible in the workspace header. At 390 CSS pixels, the workspace had no horizontal page overflow, and Sign out remained reachable while scrolled down.
+The [SQL check](database-design.md#schema-verification) covers the `Expired` status without waiting for a browser listing to pass its deadline.

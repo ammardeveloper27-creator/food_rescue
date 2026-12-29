@@ -3,7 +3,7 @@
 // Copy to local.php when the separate database is ready.
 return [
     'host' => '127.0.0.1',
-    'port' => 33318,
+    'port' => 33319,
     'user' => '',
     'password' => '',
     'timezone' => 'UTC',

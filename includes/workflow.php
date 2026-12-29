@@ -86,7 +86,7 @@ function mark_collected(int $donor, int $id): string
     return 'Donation marked as collected.';
 }
 
-// Cancel or permanently delete a donor's listing.
+// Cancel a donor's listing or permanently delete one that has not been collected.
 function remove_donation(int $donor, int $id, bool $delete): string
 {
     $photo = transaction(function () use ($donor, $id, $delete): ?string {
@@ -96,6 +96,9 @@ function remove_donation(int $donor, int $id, bool $delete): string
             throw new DomainException('This donation belongs to another donor.');
         }
         if ($delete) {
+            if ($food['collected_at'] !== null) {
+                throw new DomainException('Collected donations are kept for activity reports.');
+            }
             run_sql('DELETE FROM Donations WHERE donation_id = ?', [$id]);
             return $food['image_name'];
         }

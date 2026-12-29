@@ -31,7 +31,7 @@ function db(): PDO
         $settings = settings();
         $host = $settings['host'] ?? '127.0.0.1';
         $database = $settings['database'] ?? 'food_rescue_simple_db';
-        $port = filter_var($settings['port'] ?? 33318, FILTER_VALIDATE_INT, [
+        $port = filter_var($settings['port'] ?? 33319, FILTER_VALIDATE_INT, [
             'options' => ['min_range' => 1, 'max_range' => 65535],
         ]);
         if (!is_string($host) || !preg_match('/\A[a-zA-Z0-9._:-]+\z/', $host)

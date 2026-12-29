@@ -98,7 +98,7 @@ function dashboard_records(array $user, array $query): array
         $food['can_edit'] = $donor && can_edit($food, $now);
         $food['can_collect'] = $food['can_edit'];
         $food['can_cancel'] = $food['can_edit'];
-        $food['can_delete'] = $donor;
+        $food['can_delete'] = $donor && $food['collected_at'] === null;
         $food['deadline'] = local_label($food['deadline'], 'Y-m-d\TH:i');
     }
     unset($food);

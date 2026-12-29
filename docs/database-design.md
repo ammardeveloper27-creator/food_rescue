@@ -1,29 +1,43 @@
-# Simplified database design
+# Database design
 
-This version uses only `food_rescue_simple_db`. Its schema is in `database/food_rescue_simple_db.sql`. Do not import it if a schema of that name already exists; use a separate server if necessary. No user accounts or test donations are seeded.
+[`database/food_rescue_simple_db.sql`](../database/food_rescue_simple_db.sql) creates a fresh local database with three tables, one view, and seven categories. It seeds no accounts or donations. The hosted initializer in `tools/init-db.php` creates the same tables, view, and categories in the database selected by the hosting environment.
 
 | Table | Purpose |
 | --- | --- |
-| `Users` | Login accounts. Each email is unique. The role is Donor, Recipient, or Administrator. |
-| `Categories` | The seven food categories selected when listing food. |
-| `Donations` | Food details, pickup deadline, and stock counters. |
-| `Requests` | Requested units, decisions, rejection or dispute reasons, and both handover timestamps. A completed request is itself the permanent handover record, so there is no separate collection table or page. |
+| `Users` | Donor and administrator accounts, with a unique email, a password hash, and an active or suspended status. |
+| `Categories` | The seven available food categories, each with a unique name. |
+| `Donations` | A donor-owned listing with a category, description, pickup address, quantity, deadline, optional photo filename, and collection or cancellation timestamp. |
 
-`Donation_Statuses` is a view, not a fifth table. It calculates the current status based on the pickup deadline and counters. No status needs to be reset on a schedule. A fully collected donation stays collected even after its deadline.
+`Donation_Statuses` calculates each listing's status when it is read:
 
-## Stock and record rules
+| Status | Rule |
+| --- | --- |
+| `Cancelled` | A cancellation timestamp is set. |
+| `Collected` | A collection timestamp is set. |
+| `Expired` | The pickup deadline has passed and neither timestamp is set. |
+| `Available` | The deadline is still in the future and neither timestamp is set. |
 
-1. `total = available + allocated + collected`. Pending requests do not reserve units.
-2. Approval moves units from available to allocated. The PDO backend will lock the donation with `SELECT ... FOR UPDATE`, check the deadline and available stock, then update both rows in one transaction.
-3. A recipient can cancel a pending request or cancel an approved request before handover. Cancelling an approved request sends its allocated units back to available.
-4. The donor records handover first. The recipient must confirm receipt before anything moves to collected. The request saves both timestamps. A dispute holds its allocation for review and does not count as collected.
-5. Deleting is only for a donor's own donation that has **never received a request**. The foreign key also prevents accidental deletion of a listing with request history. If a listing has pending requests and no stock allocated or collected, cancellation preserves the records.
-6. Dates are stored in UTC. The PHP connection will set its session time zone to UTC and the interface will use the configured community time zone.
+Public search shows available listings from active donors. Each donation has one quantity, and collecting it marks the entire listing collected. People arrange pickup directly by phone. Donors can edit, cancel, or collect active listings they own, and can delete their own uncollected listings. Collected listings stay in the database for reporting. PHP checks those workflow rules; the database enforces positive quantities, deadlines later than creation, valid references, and mutually exclusive collection and cancellation timestamps.
 
-The database protects counter totals, positive quantities, relationships, and confirmation combinations. The backend still has to check ownership, roles, deadlines, and whether a status change is allowed.
+Database timestamps are in UTC. PHP converts dates for display, pickup deadlines, and report filters using the configured community time zone.
 
 ## Schema verification
 
-The import passed on a temporary XAMPP MariaDB 10.4.32 instance. A fresh schema had four tables, one view, seven categories, and zero user accounts.
+Run `database/schema-check.sql` after installing the schema on a **private test instance**. In the SQL client, from the project folder:
 
-`database/schema-check.sql` verified reservations, release on cancellation, both confirmation steps, partial and full collection, disputes, expiration, and deletion of an unrequested listing. Additional checks rejected unbalanced stock, a zero-quantity request, a rejection without a reason, marking a collection complete without recipient confirmation, and deleting a listing that has a request. Fixtures rolled back and the test server was shut down. These were SQL-level checks; PHP permissions and simultaneous approvals will be tested after the backend is implemented.
+```sql
+SOURCE database/schema-check.sql
+```
+
+| Check | Expected result |
+| --- | --- |
+| `available` | `Available`, quantity `12` after the edit, both timestamps unset. |
+| `collected` | `Collected` with a collection timestamp. |
+| `expired` | `Expired`. |
+| `cancelled` | `Cancelled` even after its deadline. |
+| `collected_past_deadline` | `Collected` even after its deadline. |
+| `deleted` | `1` affected row. |
+| `users_after_rollback`, `donations_after_rollback` | `0` fixture rows each. |
+| `categories_after_rollback` | `7` on a fresh install. |
+
+The SQL check exercises the schema and view directly. Run the [browser walkthrough](browser-testing.md) to check forms, permissions, and public visibility.

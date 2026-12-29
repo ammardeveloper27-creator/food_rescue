@@ -1,35 +1,29 @@
-# Phase 4: The PHP backend
+# Backend guide
 
-JavaScript calls `api.php` and updates the HTML page with the JSON response. PHP does not build the dashboards or inject HTML into the page. The backend uses Core PHP and **PDO** with native prepared statements; its connection cannot switch away from `food_rescue_simple_db`.
+The browser calls `api.php` asynchronously and updates the page with JSON. The PHP backend validates inputs, checks roles, and uses PDO prepared statements for database queries with user-supplied values.
 
 | File | Responsibility |
 | --- | --- |
-| `index.php` | Appends one plain-text log line per GET to the homepage, then serves `views/home.html` unchanged. |
-| `api.php` | Chooses the requested action, checks the session and CSRF token, and returns JSON. |
-| `config/database.php` | PDO, prepared queries, fetch helpers, and transactions. |
-| `includes/common.php` and `includes/auth.php` | Input validation, HTML escaping, local and UTC dates, passwords, sessions, and access checks. |
-| `includes/workflow.php` | Donation CRUD, requests, approval, cancellation, and both handover confirmations. |
-| `includes/records.php` | Search, pagination, dashboard counts, and daily/monthly report summaries. |
-| `includes/photos.php` and `photo.php` | Photo checks, unique filenames, and safe delivery of image bytes. |
-| `tools/setup-admin.php` | Local CLI-only setup for one initial administrator. |
+| `index.php` | Appends one log line per homepage GET and serves `views/home.html`. |
+| `api.php` | Routes actions, checks CSRF tokens on POST, and returns JSON. |
+| `config/database.php` | Reads connection settings, opens PDO, binds prepared statement parameters, and wraps transactions. |
+| `includes/common.php` | Validates inputs, converts local dates and UTC timestamps, and uses `htmlspecialchars()` on outgoing display strings. |
+| `includes/auth.php` | Registers donors, verifies hashed passwords, renews sessions at sign-in, checks role and status, and ends sessions after 30 minutes of inactivity. |
+| `includes/workflow.php` | Creates, edits, cancels, collects, and deletes eligible donations. Locks the row before checking ownership and changing an existing listing. Collected rows are retained. |
+| `includes/records.php` | Public search, pagination, role-scoped dashboards, and daily or monthly activity totals. |
+| `includes/photos.php`, `photo.php` | Validate optional images and serve stored photos through the PHP endpoint. |
+| `tools/init-db.php`, `tools/setup-admin.php` | CLI-only schema bootstrap and first-administrator creation. |
 
-## The required homepage log
+The report counts listings by creation date and collected pickups by collection date. Its date range is interpreted in the configured community time zone.
 
-The file is `storage/homepage.log`. The first visit creates it and each later GET adds a new line. It records the UTC timestamp, the literal `username=user_agent` entry, and the browser's User-Agent header. It does not log account credentials. For example:
+## Homepage log
+
+`storage/homepage.log` is created on the first homepage GET. Each line contains a UTC timestamp, the literal `username=user_agent`, and the browser's User-Agent header. The file does not contain login credentials. Apache denies direct HTTP access to `storage/`.
 
 ```text
 2026-12-16T10:00:00Z    username=user_agent    user_agent=Example browser
 ```
 
-The file is read from the local filesystem only. Apache denies direct browser access to `storage/`.
+## Verification
 
-## Isolated verification
-
-- Two homepage loads added exactly two log entries. Direct browser requests for the log, configuration, HTML source folder, SQL, and admin setup tool returned `403`.
-- Donor and recipient registration, duplicate email rejection, separate role checks, session rotation, CSRF rejection, and logout passed. The CLI created the first administrator and rejected a second setup.
-- The API created, read, updated, and deleted donations. Only the owner could delete a listing, and only if no request referenced it.
-- Pending requests did not reserve food. Approval did, and cancelling an eligible approval restored the available quantity. Expired donations blocked new requests and approvals.
-- Donor confirmation alone did not increase collected units. Receipt confirmed by the correct recipient moved the units to collected; a repeat confirmation was rejected. A 12-unit donation became fully collected only after handovers of 4 and 8 units. A dispute kept its allocated units.
-- Two PDO processes competed to approve seven units each from a ten-unit donation. Exactly one succeeded: 3 available, 7 allocated, and 0 collected.
-- Admin counts and reports used actual test rows. Suspension removed an already-signed-in account's access. A valid JPEG was accepted with a unique filename; a mismatched extension was rejected.
-- The tests ran with a temporary Apache and MariaDB instance using only the separate schema. The test configuration, users, and uploads were not copied into the project.
+Check database structure and donation statuses with the [schema check](database-design.md#schema-verification). Use the [browser walkthrough](browser-testing.md) to verify the complete donation and pickup flow, including ownership, suspension, reporting, and log privacy.

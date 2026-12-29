@@ -30,7 +30,7 @@
                 <a href="#how-it-works" data-nav="how-it-works">How it works</a>
             </nav>
             <div class="actions header-actions">
-                <a id="account-link" class="plain-link" href="login.html">Donor log in</a>
+                <a id="account-link" class="plain-link" href="login.html">Log in</a>
                 <a id="register-link" class="button small" href="register.html">Become a donor <span aria-hidden="true">↗</span></a>
                 <a id="workspace-link" class="button small" href="#workspace" hidden>My workspace <span aria-hidden="true">→</span></a>
                 <button id="public-sign-out" class="sign-out-button small" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#icon-exit"/></svg>Sign out</button>
@@ -93,9 +93,9 @@
                         <h2 id="purpose-title">Too good to <em>throw away.</em></h2>
                         <p>Surplus at closing time can become tomorrow’s community meal. Sharing what’s already available stretches local resources and keeps good food out of the waste stream.</p>
                         <div class="audio-panel">
-                            <span class="eyebrow">Listen · 10 seconds</span>
-                            <audio controls preload="none" aria-label="Listen to how FoodRescue works"><source src="assets/intro.wav" type="audio/wav"><a href="assets/intro.wav">Download the audio introduction</a></audio>
-                            <details><summary>Read the audio transcript</summary><p>Food Rescue helps good food reach people who can use it. Donors list surplus food with their pickup address and phone number so neighbors can contact them directly.</p></details>
+                            <span class="eyebrow">How FoodRescue works</span>
+                            <audio controls preload="none" aria-label="Listen to how FoodRescue works"><source src="assets/intro.wav?v=2" type="audio/wav"><a href="assets/intro.wav?v=2">Download the audio introduction</a></audio>
+                            <details><summary>Read the audio transcript</summary><p>Donors list surplus food. Anyone can browse without an account and call the donor to arrange pickup. After pickup, the donor marks the listing as collected.</p></details>
                         </div>
                     </div>
                 </div>
@@ -197,7 +197,7 @@
                     </section>
                     <!-- Donations table (donor sees own, admin sees all) -->
                     <section class="panel dashboard-section" data-panel="donations" data-role="Donor Administrator" hidden>
-                        <div class="panel-heading"><div><h2>Donation listings</h2><p>Manage listings and mark them collected once picked up.</p></div><a class="button small" href="#add-donation" data-role="Donor">Add donation</a></div>
+                        <div class="panel-heading"><div><h2>Donation listings</h2><p data-role="Donor">Manage listings and mark them collected once picked up.</p><p data-role="Administrator">Review listings and pickup status across all donors.</p></div><a class="button small" href="#add-donation" data-role="Donor">Add donation</a></div>
                         <div id="donation-rows"></div><div id="donation-pages" class="actions pagination"></div>
                     </section>
                     <!-- Admin-only panels: users and reports -->

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+: "${MYSQLHOST:?Set MYSQLHOST to the database host}"
 PORT="${PORT:-8080}"
 
 cat > /etc/apache2/ports.conf <<EOF
@@ -22,8 +23,6 @@ EOF
 mkdir -p /var/www/html/storage/sessions /var/www/html/uploads
 chown -R www-data:www-data /var/www/html/storage /var/www/html/uploads
 
-if [[ -n "${MYSQLHOST:-}" ]]; then
-    php /var/www/html/tools/init-db.php || true
-fi
+php /var/www/html/tools/init-db.php
 
 exec apache2-foreground
