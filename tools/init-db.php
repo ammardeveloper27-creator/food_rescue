@@ -7,7 +7,7 @@ if (PHP_SAPI !== 'cli') {
     exit;
 }
 
-require dirname(__DIR__) . '/config/database.php';
+require dirname(__DIR__) . '/includes/auth.php';
 
 $pdo = null;
 for ($attempt = 1; $attempt <= 10; $attempt++) {
@@ -92,6 +92,20 @@ $categories = ['Bakery', 'Fresh Produce', 'Prepared Meals', 'Pantry Staples', 'D
 $insert = $pdo->prepare('INSERT IGNORE INTO Categories (category_name) VALUES (?)');
 foreach ($categories as $name) {
     $insert->execute([$name]);
+}
+
+// Create the single initial administrator once if ADMIN_EMAIL and ADMIN_PASSWORD env vars are set.
+$adminEmail = getenv('ADMIN_EMAIL') ?: '';
+$adminPassword = getenv('ADMIN_PASSWORD') ?: '';
+if ($adminEmail !== '' && $adminPassword !== ''
+    && !sql_value("SELECT user_id FROM Users WHERE role = 'Administrator' LIMIT 1")) {
+    $fields = account_fields([
+        'email' => $adminEmail,
+        'full_name' => getenv('ADMIN_NAME') ?: 'FoodRescue Admin',
+        'contact_number' => getenv('ADMIN_PHONE') ?: '0300-0000000',
+    ]);
+    insert_account($fields, $adminPassword, 'Administrator');
+    fwrite(STDOUT, "Initial administrator account created.\n");
 }
 
 fwrite(STDOUT, "Database schema and categories verified.\n");
