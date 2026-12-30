@@ -3,7 +3,6 @@
 FoodRescue Simple is a coursework project built with Core PHP, PDO, HTML5, external CSS, and vanilla JavaScript.
 
 Donors sign in to publish surplus food with a quantity, pickup address, and deadline. Anyone can use **Find food** without an account and call the donor to arrange a pickup. After pickup, the donor marks the listing **Collected**, removing it from public search and keeping it in the administrator's activity reports.
-
 Donors manage their own listings and contact details. Administrators review listings across all donors, suspend or restore donor accounts, and run daily or monthly activity reports.
 
 ## Set up and demonstrate
